@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Resume</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+    color: #333333;
+    line-height: 1.6;
+}
+
+
+/* HEADER */
+
+header {
+    background: #172d46;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 14px;
+    color: #d5dce5;
+}
+
+
+/* NAVIGATION */
+
+nav {
+    background: #263b50;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 7px;
+}
+
+nav button {
+    background: transparent;
+    border: 1px solid #8292a4;
+    color: white;
+    padding: 9px 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+nav button:hover,
+nav button.active {
+    background: white;
+    color: #172d46;
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+
+/* PAGE */
+
+.page {
+    display: none;
+    background: white;
+    padding: 40px;
+    min-height: 570px;
+    box-shadow: 0 3px 15px #cccccc;
+    border-top: 5px solid #263b50;
+}
+
+.page.active {
+    display: block;
+}
+
+.page h2 {
+    color: #263b50;
+    border-bottom: 2px solid #263b50;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.page h3 {
+    color: #263b50;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.page p {
+    margin-bottom: 12px;
+}
+
+
+/* HOME */
+
+.home-content {
+    text-align: center;
+    padding-top: 55px;
+}
+
+.profile-img {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #263b50;
+    margin-bottom: 20px;
+}
+
+.home-content h2 {
+    border: none;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.home-content p {
+    color: #666666;
+}
+
+
+/* PERSONAL INFORMATION */
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.info-table td {
+    padding: 12px;
+    border-bottom: 1px solid #dddddd;
+    vertical-align: top;
+}
+
+.info-table td:first-child {
+    width: 35%;
+    font-weight: bold;
+    color: #263b50;
+}
+
+
+/* LIST */
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+
+/* SKILLS */
+
+.skill {
+    margin-bottom: 18px;
+}
+
+.skill-name {
+    font-weight: bold;
+    color: #263b50;
+}
+
+.skill-bar {
+    background: #dddddd;
+    height: 10px;
+    border-radius: 10px;
+    margin-top: 7px;
+}
+
+.skill-level {
+    background: #263b50;
+    height: 10px;
+    border-radius: 10px;
+}
+
+
+/* PAGE NAVIGATION */
+
+.page-controls {
+    max-width: 900px;
+    margin: 0 auto 35px;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.page-controls button,
+.print-button {
+    background: #263b50;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.page-controls button:hover,
+.print-button:hover {
+    background: #405c78;
+}
+
+.page-controls button:disabled {
+    background: #aaaaaa;
+    cursor: not-allowed;
+}
+
+.print-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #172d46;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 22px;
+        min-height: 500px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav button {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+    .info-table td {
+        padding: 9px 5px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* PRINT A4 */
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html,
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white;
+        color: #333333;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+
+    /* Hide website navigation */
+
+    header,
+    nav,
+    footer,
+    .page-controls,
+    .print-area {
+        display: none !important;
+    }
+
+
+    /* Print container */
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    /* Display all sections */
+
+    .page {
+        display: block !important;
+        width: 100%;
+        height: auto;
+        min-height: 0 !important;
+        margin: 0 0 10px;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+        background: white;
+    }
+
+
+    /* Section headings */
+
+    .page h2 {
+        font-size: 13px;
+        margin-bottom: 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #263b50;
+        break-after: avoid;
+    }
+
+    .page h3 {
+        font-size: 11px;
+        margin-top: 5px;
+        margin-bottom: 2px;
+        break-after: avoid;
+    }
+
+    .page p,
+    .page li,
+    .page td {
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+
+    /* Profile section */
+
+    .home-content {
+        text-align: center;
+        padding: 0;
+        margin-bottom: 10px;
+    }
+
+    .profile-img {
+        width: 85px;
+        height: 85px;
+        border: 2px solid #263b50;
+        margin-bottom: 5px;
+    }
+
+    .home-content h2 {
+        font-size: 18px;
+        border: none;
+        margin: 0;
+        padding-bottom: 2px;
+    }
+
+    .home-content p {
+        font-size: 11px;
+    }
+
+    .home-content p:last-child,
+    .home-content br {
+        display: none;
+    }
+
+
+    /* Personal information */
+
+    .info-table {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .info-table td {
+        padding: 3px 5px;
+    }
+
+    .info-table tr {
+        break-inside: avoid;
+    }
+
+
+    /* About Me */
+
+    #about p {
+        text-align: justify;
+    }
+
+    /* Print English version only */
+
+    #about p:nth-of-type(2) {
+        display: none;
+    }
+
+
+    /* Education */
+
+    #education h3 {
+        margin-top: 5px;
+    }
+
+    #education p {
+        margin-bottom: 2px;
+    }
+
+
+    /* Skills in two columns */
+
+    #skills {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 20px;
+    }
+
+    #skills h2 {
+        grid-column: 1 / -1;
+    }
+
+    .skill {
+        margin-bottom: 5px;
+        break-inside: avoid;
+    }
+
+    .skill-bar {
+        height: 5px;
+        margin-top: 3px;
+        background: #dddddd;
+    }
+
+    .skill-level {
+        height: 5px;
+        background: #263b50;
+    }
+
+
+    /* Experience */
+
+    ul {
+        padding-left: 15px;
+    }
+
+    li {
+        margin-bottom: 3px;
+    }
+
+    #experience {
+        margin-bottom: 0;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>PERSONAL RESUME</h1>
+
+    <p>Personal Portfolio Website</p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <button class="active" data-page="home">
+        Home
+    </button>
+
+    <button data-page="about">
+        About Me
+    </button>
+
+    <button data-page="personal">
+        Personal Information
+    </button>
+
+    <button data-page="education">
+        Education
+    </button>
+
+    <button data-page="skills">
+        Skills
+    </button>
+
+    <button data-page="experience">
+        Experience
+    </button>
+
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+
+    <!-- HOME -->
+
+    <section class="page active" id="home">
+
+        <div class="home-content">
+
+            <img
+                src="img/pasport.jpeg"
+                alt="Gambar Profil"
+                class="profile-img"
+                onerror="this.style.display='none'"
+            >
+
+            <h2>MARSHYELLA SENU ANAK BELINGAN</h2>
+
+            <p>PERSONAL RESUME</p>
+
+            <br>
+
+            <p>
+                Selamat datang ke laman portfolio peribadi saya.
+                Laman ini memaparkan maklumat diri, pendidikan,
+                kemahiran dan pengalaman saya.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT ME -->
+
+    <section class="page" id="about">
+
+        <h2>ABOUT ME</h2>
+
+        <p>
+            I AM A RESPONSIBLE, MOTIVATED AND HARDWORKING INDIVIDUAL
+            WHO IS ALWAYS EAGER TO LEARN NEW THINGS, GAIN NEW
+            EXPERIENCES AND IMPROVE MY KNOWLEDGE AND SKILLS.
+            I AM A DISCIPLINED PERSON WHO VALUES TIME, RESPECT AND
+            RESPONSIBILITY IN EVERY TASK I UNDERTAKE. I ALSO HAVE
+            GOOD COMMUNICATION AND TEAMWORK SKILLS, WITH THE ABILITY
+            TO ADAPT TO NEW ENVIRONMENTS AND WORK WITH DIFFERENT PEOPLE.
+            THROUGH MY EXPERIENCES IN SCHOOL ACTIVITIES AND LEADERSHIP
+            RESPONSIBILITIES, I HAVE DEVELOPED SELF-CONFIDENCE,
+            LEADERSHIP QUALITIES AND THE ABILITY TO HANDLE TASKS WITH
+            COMMITMENT. I AM ALWAYS WILLING TO ACCEPT NEW CHALLENGES,
+            LEARN FROM MY MISTAKES AND STRIVE TO BECOME A BETTER
+            VERSION OF MYSELF.
+        </p>
+
+        <p>
+            Saya merupakan seorang individu yang bertanggungjawab,
+            bermotivasi dan rajin berusaha serta sentiasa bersemangat
+            untuk mempelajari perkara baharu, menimba pengalaman dan
+            meningkatkan pengetahuan serta kemahiran diri. Saya seorang
+            yang berdisiplin, menghargai masa dan mampu melaksanakan
+            tugasan dengan penuh komitmen. Selain itu, saya mempunyai
+            kemahiran komunikasi dan kerjasama dalam kumpulan serta
+            mampu menyesuaikan diri dengan persekitaran baharu.
+            Melalui penglibatan dalam aktiviti sekolah dan pengalaman
+            memegang tanggungjawab sebagai pengawas, saya telah membina
+            keyakinan diri, kemahiran kepimpinan dan sikap
+            bertanggungjawab. Saya juga sentiasa terbuka menerima
+            cabaran baharu dan berusaha memperbaiki kelemahan diri
+            untuk mencapai kejayaan.
+        </p>
+
+    </section>
+
+
+    <!-- PERSONAL INFORMATION -->
+
+    <section class="page" id="personal">
+
+        <h2>PERSONAL INFORMATION</h2>
+
+        <table class="info-table">
+
+            <tr>
+                <td>Nama</td>
+                <td>MARSHYELLA SENU ANAK BELINGAN</td>
+            </tr>
+
+            <tr>
+                <td>Tarikh Lahir</td>
+                <td>10 / 11 / 2007</td>
+            </tr>
+
+            <tr>
+                <td>Umur</td>
+                <td>19</td>
+            </tr>
+
+            <tr>
+                <td>Jantina</td>
+                <td>Perempuan</td>
+            </tr>
+
+            <tr>
+                <td>Alamat</td>
+                <td>
+                    Rh Migike Sungai Sebakong Ulu Mukah,
+                    96400 Mukah, Sarawak
+                </td>
+            </tr>
+
+            <tr>
+                <td>No. Telefon</td>
+                <td>018-2787431</td>
+            </tr>
+
+            <tr>
+                <td>Email</td>
+                <td>sshye68@gmail.com</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section class="page" id="education">
+
+        <h2>EDUCATION</h2>
+
+        <h3>2025 - Kini</h3>
+
+        <p>
+            <strong>KOLEJ KOMUNITI SARIKEI</strong>
+        </p>
+
+        <p>SIJIL TEKNOLOGI MAKLUMAT</p>
+
+
+        <h3>2020 - 2024</h3>
+
+        <p>
+            <strong>SMK LUAR BANDAR NO.1 SIBU</strong>
+        </p>
+
+        <p>SIJIL PELAJARAN MALAYSIA (SPM)</p>
+
+
+        <h3>2014 - 2019</h3>
+
+        <p>
+            <strong>SK DIJIH SELANGAU</strong>
+        </p>
+
+        <p>UJIAN PENCAPAIAN SEKOLAH RENDAH (UPSR)</p>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="page" id="skills">
+
+        <h2>SKILLS</h2>
+
+        <div class="skill">
+
+            <p class="skill-name">Microsoft Word</p>
+
+            <div class="skill-bar">
+                <div class="skill-level" style="width:85%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <p class="skill-name">Microsoft PowerPoint</p>
+
+            <div class="skill-bar">
+                <div class="skill-level" style="width:80%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <p class="skill-name">Communication Skills</p>
+
+            <div class="skill-bar">
+                <div class="skill-level" style="width:75%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <p class="skill-name">Teamwork</p>
+
+            <div class="skill-bar">
+                <div class="skill-level" style="width:85%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <p class="skill-name">Time Management</p>
+
+            <div class="skill-bar">
+                <div class="skill-level" style="width:80%"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCE -->
+
+    <section class="page" id="experience">
+
+        <h2>EXPERIENCE / ACTIVITIES</h2>
+
+        <h3>Aktiviti Kokurikulum</h3>
+
+        <ul>
+
+            <li>Menyertai sukan bola jaring.</li>
+
+            <li>Melibatkan diri dalam aktiviti sekolah.</li>
+
+            <li>
+                Menjadi Pengawas Sekolah Menengah dan menjalankan
+                tanggungjawab menjaga disiplin serta membantu guru.
+            </li>
+
+            <li>Bekerjasama dalam aktiviti berkumpulan.</li>
+
+        </ul>
+
+
+        <h3>Pengalaman</h3>
+
+        <p>
+            Pernah berkhidmat sebagai Pengawas Sekolah Menengah
+            dengan pengalaman membantu guru menjaga disiplin murid,
+            menunjukkan ciri kepimpinan, bertanggungjawab serta
+            mampu bekerjasama dalam kumpulan.
+        </p>
+
+    </section>
+
+</div>
+
+
+<!-- PREVIOUS AND NEXT BUTTONS -->
+
+<div class="page-controls">
+
+    <button id="previousButton" type="button">
+        Previous
+    </button>
+
+    <button id="nextButton" type="button">
+        Next
+    </button>
+
+</div>
+
+
+<!-- PRINT BUTTON -->
+
+<div class="print-area">
+
+    <button
+        class="print-button"
+        type="button"
+        id="printButton"
+    >
+        Print A4
+    </button>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 Personal Resume | All Rights Reserved</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pages = Array.from(
+        document.querySelectorAll(".page")
+    );
+
+    const menuButtons = Array.from(
+        document.querySelectorAll("nav button[data-page]")
+    );
+
+    const previousButton =
+        document.getElementById("previousButton");
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+    const printButton =
+        document.getElementById("printButton");
+
+    let currentPage = 0;
+
+
+    /* SHOW PAGE */
+
+    function showPage(index) {
+
+        if (index < 0 || index >= pages.length) {
+            return;
+        }
+
+        currentPage = index;
+
+        pages.forEach(function (page, i) {
+
+            page.classList.toggle(
+                "active",
+                i === currentPage
+            );
+
+        });
+
+        menuButtons.forEach(function (button) {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.page === pages[currentPage].id
+            );
+
+        });
+
+        previousButton.disabled = currentPage === 0;
+
+        nextButton.disabled =
+            currentPage === pages.length - 1;
+
+        const newHash = "#" + pages[currentPage].id;
+
+        if (window.location.hash !== newHash) {
+
+            history.replaceState(null, "", newHash);
+
+        }
+
+    }
+
+
+    /* MENU BUTTONS */
+
+    menuButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const pageId = button.dataset.page;
+
+            const index = pages.findIndex(function (page) {
+
+                return page.id === pageId;
+
+            });
+
+            showPage(index);
+
+        });
+
+    });
+
+
+    /* PREVIOUS BUTTON */
+
+    previousButton.addEventListener("click", function () {
+
+        showPage(currentPage - 1);
+
+    });
+
+
+    /* NEXT BUTTON */
+
+    nextButton.addEventListener("click", function () {
+
+        showPage(currentPage + 1);
+
+    });
+
+
+    /* PRINT FULL RESUME A4 */
+
+    printButton.addEventListener("click", function () {
+
+        window.print();
+
+    });
+
+
+    /* OPEN PAGE USING URL HASH */
+
+    function openHashPage() {
+
+        const pageId = window.location.hash.substring(1);
+
+        if (pageId) {
+
+            const index = pages.findIndex(function (page) {
+
+                return page.id === pageId;
+
+            });
+
+            if (index !== -1) {
+
+                showPage(index);
+
+                return;
+
+            }
+
+        }
+
+        showPage(0);
+
+    }
+
+
+    /* BROWSER BACK AND FORWARD */
+
+    window.addEventListener("hashchange", function () {
+
+        const pageId = window.location.hash.substring(1);
+
+        const index = pages.findIndex(function (page) {
+
+            return page.id === pageId;
+
+        });
+
+        if (index !== -1 && index !== currentPage) {
+
+            showPage(index);
+
+        }
+
+    });
+
+
+    /* INITIALIZE */
+
+    openHashPage();
+
+});
+
+</script>
+
+</body>
+</html>
